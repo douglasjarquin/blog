@@ -55,7 +55,9 @@ Preconditions:
 - **Back to index.** Choose `← All posts`.
   The posts index at `/posts/` loads with heading `Posts`.
 - **Markdown mirror.** Open `/posts/2026/11/12/positive-constraints.md`.
-  The document starts with `# Positive constraints`, a blockquote of the description, `Published: 2026-11-12T00:00:00.000Z`, and `Source: https://www.douglasjarquin.com/posts/2026/11/12/positive-constraints/`.
+  The document starts with `# Positive constraints`, a blockquote of the description, a `Published:` line for `2026-11-12`, and `Source: https://www.douglasjarquin.com/posts/2026/11/12/positive-constraints/`.
+  The exact value `Published: 2026-11-12T00:00:00.000Z` holds for live and other UTC builds only.
+  A local `pnpm build` in America/New_York emits `Published: 2026-11-12T05:00:00.000Z`; do not treat that offset as a failure.
 - **Draft omitted.** Open `/posts/examples/draft-post/`.
   Status is `404`.
   The document title is `Oops! You found a missing page! • Douglas Jarquin`.
@@ -79,5 +81,8 @@ Preconditions:
 - The live `/posts/` listing has 5 published posts and no `Next page →` control.
 - HTML post URLs observed on the live site use a trailing slash.
   Markdown mirrors replace that slash with `.md`.
+- Markdown `Published:` is an ISO timestamp whose UTC offset follows the build timezone.
+  Live (UTC) is `2026-11-12T00:00:00.000Z`.
+  Local America/New_York is `2026-11-12T05:00:00.000Z`.
 - `pnpm test:catalog` does not cover these HTML pages.
   It checks AI Catalog fixture slugs, so none of the rows above are `automated`.
