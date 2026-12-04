@@ -10,6 +10,9 @@ tags: [astro, tailwind, content, deploy]
 
 Read `AGENTS.md` first; it is the source for the stack, commands, content layout, and deploy path.
 Use pnpm and the scripts in `package.json`; do not add a second package manager, lockfile, or task runner.
+Use TypeScript for new code you would otherwise write in JavaScript, including scripts, tests, and tooling.
+Do not add hand-written .mjs files.
+Use the repository's supported TypeScript runtime and type-checking workflow.
 
 The site is fully static: Astro 7 renders to `dist/`, GitHub Actions deploys it to GitHub Pages, and Cloudflare proxies it.
 Do not add a server runtime, adapter, Wrangler config, or client-side dependency for something a build-time page can produce.
