@@ -13,19 +13,22 @@ Personal site of [Douglas Jarquin](https://www.douglasjarquin.com/) — posts, n
 
 ## Commands
 
-Requires Node 22.23.4 or later and pnpm.
+Requires mise.
+Run `mise install` once to install the pinned Node and pnpm versions from `mise.toml`, then use these repository tasks.
 
-| Command         | Action                                              |
-| :-------------- | :-------------------------------------------------- |
-| `pnpm install`  | Install dependencies                                |
-| `pnpm dev`      | Start the local server at `localhost:4321`          |
-| `pnpm build`    | Production build to `./dist/` (runs Pagefind after) |
-| `pnpm preview`  | Preview the production build                        |
-| `pnpm check`    | Astro type check plus Biome                         |
-| `pnpm lint`     | Biome check with writes                             |
-| `pnpm format`   | Prettier                                            |
+| Command            | Action                                              |
+| :----------------- | :-------------------------------------------------- |
+| `mise run deps`    | Install dependencies                                |
+| `mise run dev`     | Start the local server at `localhost:4321`          |
+| `mise run build`   | Production build to `./dist/` (runs Pagefind after) |
+| `mise run preview` | Preview the production build                        |
+| `mise run check`   | Astro type check plus Biome                         |
+| `mise run lint`    | Biome check with writes                             |
+| `mise run format`  | Prettier                                            |
+| `mise run test`    | AI Catalog fixture test                             |
+| `mise run verify`  | Canonical verification checks                       |
 
-Search is production-only. After a build, `pnpm preview` is the way to try it locally.
+Search is production-only. After a build, `mise run preview` is the way to try it locally.
 
 ## Content
 
@@ -70,7 +73,7 @@ Draft posts (`draft: true`) are omitted from production builds, RSS, and OG imag
 
 ## Deploy
 
-`pnpm build` writes static files to `dist/`. On every push to `main`, [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) builds the site and deploys `dist/` (including `dist/.well-known/`) to GitHub Pages. Cloudflare proxies `www.douglasjarquin.com` in front of Pages. There is no Wrangler config.
+`mise run build` writes static files to `dist/`. On every push to `main`, [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) builds the site and deploys `dist/` (including `dist/.well-known/`) to GitHub Pages. Cloudflare proxies `www.douglasjarquin.com` in front of Pages. There is no Wrangler config.
 
 ## License
 

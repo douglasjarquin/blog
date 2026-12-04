@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Build the production site"
+set -euo pipefail
+cd "$(dirname "$0")/.."
+pnpm build

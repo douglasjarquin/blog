@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Install package dependencies"
+set -euo pipefail
+cd "$(dirname "$0")/.."
+pnpm install

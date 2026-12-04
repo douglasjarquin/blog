@@ -5,12 +5,12 @@ Read the index before driving the site, then use the matching feature file as th
 
 ## Baseline preconditions
 
-- Use Node 22.23.4 or later and pnpm.
-- Run `pnpm install`.
-- For production-like behavior (drafts omitted, matching the live site), run `pnpm build` then `pnpm preview`.
-- For draft-visible local pages, run `pnpm dev` and open `http://localhost:4321`.
-- TODO(verify): the listen URL printed by `pnpm preview`.
-  README.md and AGENTS.md document `localhost:4321` only for `pnpm dev`.
+- Use mise.
+- Run `mise install` to install the pinned Node and pnpm versions, then run `mise run deps`.
+- For production-like behavior (drafts omitted, matching the live site), run `mise run build` then `mise run preview`.
+- For draft-visible local pages, run `mise run dev` and open `http://localhost:4321`.
+- TODO(verify): the listen URL printed by `mise run preview`.
+  README.md and AGENTS.md document `localhost:4321` only for `mise run dev`.
 - The published fixture post is `Positive constraints` at `/posts/2026/11/12/positive-constraints/`.
 - `https://www.douglasjarquin.com` is an allowed read-only target when verifying currently published `main`.
 - For unpublished branch work, drive the local preview from this checkout, not the live site.
@@ -23,12 +23,12 @@ Read the index before driving the site, then use the matching feature file as th
   Stable names on this site include the `Main menu` navigation, the `Blog` link, `Post tags`, and `skip to content`.
 - Treat every command as literal.
   Keep quoted names and flags unchanged.
-  Use only commands from `package.json`, `README.md`, and `AGENTS.md`: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm check`, `pnpm lint`, `pnpm format`, `pnpm test:catalog`.
+  Use only commands from `README.md` and `AGENTS.md`: `mise install`, `mise run deps`, `mise run dev`, `mise run build`, `mise run preview`, `mise run check`, `mise run lint`, `mise run format`, `mise run test`, and `mise run verify`.
 - Run browser actions in a real browser against the local preview or the live site.
   This repo has no `control-*` harness and no Playwright specs.
 - The visitor-facing site is static and read-only.
   Do not invent mutations or seed commands.
-- Do not treat a `pnpm dev` page as proof of production draft handling.
+- Do not treat a `mise run dev` page as proof of production draft handling.
 
 ## Proof and skip reporting
 

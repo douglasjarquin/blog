@@ -22,8 +22,8 @@ Read a note lets a visitor open a published note at `/notes/<slug>/`, see its ti
 
 Preconditions:
 
-- Production-like site is available: live `https://www.douglasjarquin.com`, or this checkout after `pnpm install`, `pnpm build`, and `pnpm preview`.
-- `pnpm preview` printed `http://localhost:4321/` in this checkout.
+- Production-like site is available: live `https://www.douglasjarquin.com`, or this checkout after `mise run deps`, `mise run build`, and `mise run preview`.
+- `mise run preview` printed `http://localhost:4321/` in this checkout.
 - Published note `Bitcoin price prediction` exists at `/notes/2025-01-31-bitcoin/`.
 - Notes have no draft URLs. Do not use post draft paths as proof of this feature.
 
@@ -46,7 +46,7 @@ Preconditions:
 - **Rendered note.** On the note page, the datetime is `01/31/2025, 04:11 AM`.
   The body is `1 million dollars by 2030.`
   That datetime holds for live and other UTC builds only.
-  TODO(verify): a local `pnpm build` in America/New_York shows `01/30/2025, 11:11 PM`.
+  TODO(verify): a local `mise run build` in America/New_York shows `01/30/2025, 11:11 PM`.
 - **Index listing.** On `/notes/`, the `Recent notes` list contains `Bitcoin price prediction`.
   There is no `Next page →` control.
 - **Markdown mirror.** Open `/notes/2025-01-31-bitcoin.md`.
@@ -76,5 +76,5 @@ Preconditions:
   Live (UTC) is `01/31/2025, 04:11 AM`.
   TODO(verify): America/New_York HTML datetime is `01/30/2025, 11:11 PM`.
   Markdown `Published:` stays `2025-01-31T04:11:00.000Z` on live and this UTC preview.
-- `pnpm test:catalog` does not cover these HTML pages.
+- `mise run test` does not cover these HTML pages.
   It checks AI Catalog fixture slugs, so none of the rows above are `automated`.
