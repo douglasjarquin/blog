@@ -57,3 +57,4 @@ Name only user paths, stable handles, required state, commands, and observable p
 ## Features
 
 - [Read a post](./read-post.md) covers opening a published post from the home table, posts index, tags, RSS, and direct URL, plus Markdown, drafts, and missing slugs.
+- [Read a note](./read-note.md) covers opening a published note from the home list, notes index, notes RSS, and direct URL, plus Markdown and missing slugs.
