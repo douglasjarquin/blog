@@ -1,0 +1,6 @@
+[settings]
+activate_aggressive = true
+
+[tools]
+node = "22.23.4"
+"npm:pnpm" = "10.34.9"

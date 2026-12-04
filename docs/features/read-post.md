@@ -25,10 +25,10 @@ Read a post lets a visitor open a published article at `/posts/<slug>/`, see its
 
 Preconditions:
 
-- Production-like site is available: live `https://www.douglasjarquin.com`, or this checkout after `pnpm install`, `pnpm build`, and `pnpm preview`.
-- TODO(verify): the listen URL printed by `pnpm preview` before using the local path.
+- Production-like site is available: live `https://www.douglasjarquin.com`, or this checkout after `mise run deps`, `mise run build`, and `mise run preview`.
+- TODO(verify): the listen URL printed by `mise run preview` before using the local path.
 - Published post `Positive constraints` exists at `/posts/2026/11/12/positive-constraints/`.
-- Do not use `pnpm dev` for `post-draft` or `post-missing` production proof.
+- Do not use `mise run dev` for `post-draft` or `post-missing` production proof.
 
 - **Direct URL.** Open `/posts/2026/11/12/positive-constraints/`.
   The document title is `Positive constraints • Douglas Jarquin`.
@@ -57,7 +57,7 @@ Preconditions:
 - **Markdown mirror.** Open `/posts/2026/11/12/positive-constraints.md`.
   The document starts with `# Positive constraints`, a blockquote of the description, a `Published:` line for `2026-11-12`, and `Source: https://www.douglasjarquin.com/posts/2026/11/12/positive-constraints/`.
   The exact value `Published: 2026-11-12T00:00:00.000Z` holds for live and other UTC builds only.
-  A local `pnpm build` in America/New_York emits `Published: 2026-11-12T05:00:00.000Z`; do not treat that offset as a failure.
+  A local `mise run build` in America/New_York emits `Published: 2026-11-12T05:00:00.000Z`; do not treat that offset as a failure.
 - **Draft omitted.** Open `/posts/examples/draft-post/`.
   Status is `404`.
   The document title is `Oops! You found a missing page! • Douglas Jarquin`.
@@ -70,8 +70,8 @@ Preconditions:
 
 ## Gotchas
 
-- `pnpm dev` includes draft posts; `pnpm build`, `pnpm preview`, and the live site omit them.
-  TODO(verify): `pnpm dev` at `http://localhost:4321/posts/examples/draft-post/` shows heading `A working draft title`.
+- `mise run dev` includes draft posts; `mise run build`, `mise run preview`, and the live site omit them.
+  TODO(verify): `mise run dev` at `http://localhost:4321/posts/examples/draft-post/` shows heading `A working draft title`.
 - Header `Blog` goes to `/posts/`, not to a post.
   `aria-current="page"` is set on `Blog` for any path under `/posts/`, including a post page.
 - The live `Main menu` is `Home`, `About`, `Blog`, and `Notes`.
@@ -84,5 +84,5 @@ Preconditions:
 - Markdown `Published:` is an ISO timestamp whose UTC offset follows the build timezone.
   Live (UTC) is `2026-11-12T00:00:00.000Z`.
   Local America/New_York is `2026-11-12T05:00:00.000Z`.
-- `pnpm test:catalog` does not cover these HTML pages.
+- `mise run test` does not cover these HTML pages.
   It checks AI Catalog fixture slugs, so none of the rows above are `automated`.

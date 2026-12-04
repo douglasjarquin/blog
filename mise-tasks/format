@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Format the repository with Prettier"
+set -euo pipefail
+cd "$(dirname "$0")/.."
+pnpm format
