@@ -22,7 +22,7 @@ Read About lets a visitor open `/about/`, see the portrait and bio, follow Now f
 - Open `/now/` directly.
 - From Now, choose `Uses` in the sentence `What I use is on Uses.`
 - Open `/uses/` directly.
-- Open `/tools/` and follow the redirect link to `/uses/`.
+- Open `/tools/`; the browser lands on `/uses/`.
 
 ## Driving it with a browser
 
@@ -65,10 +65,11 @@ Preconditions:
   The document title is `Uses • Douglas Jarquin`.
   The page heading is `Uses`.
 - **Tools redirect.** Open `/tools/`.
-  Status is `200`.
-  The document title is `Redirecting to: /uses/`.
-  Choose `Redirecting from /tools/ to /uses/`.
-  The Uses page loads.
+  `/tools/` is a status `200` HTML page with a 0-second meta refresh (`<meta http-equiv="refresh" content="0;url=/uses/">`).
+  The browser-observable outcome is landing on `/uses/`.
+  The URL is `/uses/`.
+  The page heading is `Uses`.
+  The intermediate title `Redirecting to: /uses/` and the link `Redirecting from /tools/ to /uses/` are only visible by inspecting the unfollowed response, for example `curl -s https://www.douglasjarquin.com/tools/`.
 - **Rendered Uses.** On `/uses/`, the lead is `These are my tools, there are many like them but these are my own.`
   The meta line is `Last updated: 2026-11-11 (ET)`.
   `Editor + terminal` lists `Editor` `Zed` and `Terminal` `herdr`.
@@ -92,8 +93,9 @@ Preconditions:
   `/about.md`, `/now.md`, and `/uses.md` return status `404`.
   The document title is `Oops! You found a missing page! • Douglas Jarquin`.
   The heading is `404 | Oops something went wrong`.
-- `/tools/` is an HTML redirect page with status `200`, not an HTTP 301.
-  The body link is `Redirecting from /tools/ to /uses/`.
+- `/tools/` is an HTML redirect page with status `200` and a 0-second meta refresh, not an HTTP 301.
+  A browser immediately lands on `/uses/` and does not show the intermediate title or the clickable redirect link.
+  Those are only visible in the unfollowed response, for example `curl -s https://www.douglasjarquin.com/tools/`.
 - HTML About, Now, and Uses URLs observed on the live site use a trailing slash.
 - There is no Search control on these pages, so search is not an entry point for this feature.
 - `mise run test` does not cover these HTML pages.
