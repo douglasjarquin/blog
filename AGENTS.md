@@ -16,8 +16,8 @@ Personal site of Douglas Jarquin — posts, notes, and an about page. Built with
 Requires mise.
 Run `mise install` once to install the pinned Node and pnpm versions from `mise.toml`, then use these repository tasks.
 
-| Command           | Action                                              |
-| :---------------- | :-------------------------------------------------- |
+| Command            | Action                                              |
+| :----------------- | :-------------------------------------------------- |
 | `mise run deps`    | Install dependencies                                |
 | `mise run dev`     | Start the local server at `localhost:4321`          |
 | `mise run build`   | Production build to `./dist/` (runs Pagefind after) |
@@ -30,6 +30,12 @@ Run `mise install` once to install the pinned Node and pnpm versions from `mise.
 
 Search is production-only. After a build, `mise run preview` is the way to try it locally.
 
+## Checks
+
+| Rule                                                   | Enforced by                                                             |
+| :----------------------------------------------------- | :---------------------------------------------------------------------- |
+| A `draft: true` post stays out of the production build | `pnpm test:drafts` after `pnpm build`. `mise run verify` and CI run it. |
+
 ## Content
 
 Posts, notes, and optional tag pages live under `src/content/` and are typed by `src/content.config.ts`. The filename (including nested folders) becomes the slug.
@@ -38,7 +44,7 @@ Posts, notes, and optional tag pages live under `src/content/` and are typed by 
 - Notes: `src/content/note/` → `/notes/<slug>/`
 - Tag copy: `src/content/tag/` → `/tags/<tag>/` (filename must match a post tag)
 
-Site-wide settings (title, author, dates, URL) are in `src/site.config.ts`. Social links are in `src/components/SocialList.astro`. Draft posts (`draft: true`) are omitted from production builds, RSS, and OG images.
+Site-wide settings (title, author, dates, URL) are in `src/site.config.ts`. Social links are in `src/components/SocialList.astro`.
 
 ## Deploy
 

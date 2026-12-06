@@ -9,7 +9,7 @@ Read a post lets a visitor open a published article at `/posts/<slug>/`, see its
 - `post-tags` (manual) lists tag links when the post has tags.
 - `post-back` (manual) returns to the posts index.
 - `post-markdown` (manual) serves a Markdown mirror of the same post.
-- `post-draft` (manual) keeps draft posts off production listings and URLs.
+- `post-draft` (automated) keeps draft posts off production listings and URLs. Covered by `pnpm test:drafts`.
 - `post-missing` (manual) shows the site 404 page for an unknown slug.
 
 ## How to get to it (user POV)
