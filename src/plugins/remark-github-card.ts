@@ -124,7 +124,7 @@ export const remarkGithubCard: Plugin<[], Root> = () => (tree) => {
 					h("div", { class: "gh-title title" }, [
 						h("span", { class: "gh-avatar" }),
 						h("a", { class: "gh-text not-prose site-link", href: realUrl }, [
-							{ type: "text", value: repoParts[0] },
+							{ type: "text", value: repoName },
 						]),
 						h("span", { class: "gh-icon" }),
 					]),

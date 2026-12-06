@@ -109,15 +109,13 @@ export default defineConfig({
 function rawFonts(ext: string[]) {
 	return {
 		name: "vite-plugin-raw-fonts",
-		// @ts-expect-error:next-line
-		transform(_, id) {
-			if (ext.some((e) => id.endsWith(e))) {
-				const buffer = fs.readFileSync(id);
-				return {
-					code: `export default ${JSON.stringify(buffer)}`,
-					map: null,
-				};
-			}
+		transform(_code: string, id: string) {
+			if (!ext.some((extension) => id.endsWith(extension))) return;
+			const buffer = fs.readFileSync(id);
+			return {
+				code: `export default ${JSON.stringify(buffer)}`,
+				map: null,
+			};
 		},
 	};
 }
