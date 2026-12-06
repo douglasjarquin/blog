@@ -44,6 +44,9 @@ jobs:
       - name: Draft posts stay out of production
         run: pnpm test:drafts
 
+      - name: Agent discovery output
+        run: pnpm test:agent-discovery
+
         # Unicode and "_" slugs must still yield a schema-valid AI Catalog
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog

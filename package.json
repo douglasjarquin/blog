@@ -11,6 +11,7 @@
 		"check:catalog": "node scripts/validate-ai-catalog.mjs dist/.well-known/ai-catalog.json",
 		"test:catalog": "node scripts/test-catalog-fixture.mjs",
 		"test:drafts": "node scripts/assert-published-drafts.ts",
+		"test:agent-discovery": "node scripts/assert-agent-discovery.ts",
 		"preview": "astro preview",
 		"check": "astro check && biome check",
 		"lint": "biome check --write",
