@@ -4,5 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 pnpm astro check
 pnpm build
+pnpm test:drafts
 pnpm test:catalog
 pnpm check

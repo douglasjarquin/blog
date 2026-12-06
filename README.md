@@ -40,7 +40,7 @@ Posts, notes, and optional tag pages live under `src/content/` and are typed by 
 
 Site-wide settings (title, author, dates, URL) are in `src/site.config.ts`. Social links are in `src/components/SocialList.astro`.
 
-Draft posts (`draft: true`) are omitted from production builds, RSS, and OG images. VS Code snippets `frontmatter-post` and `frontmatter-note` in `.vscode/post.code-snippets` stub new files.
+VS Code snippets `frontmatter-post` and `frontmatter-note` in `.vscode/post.code-snippets` stub new files.
 
 ### Post frontmatter
 

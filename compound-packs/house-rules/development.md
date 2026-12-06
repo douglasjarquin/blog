@@ -23,7 +23,6 @@ Do not add a server runtime, adapter, Wrangler config, or client-side dependency
 Generated endpoints such as RSS, `llms.txt`, OG images, and `/.well-known/` files come from `src/pages/` at build time, and the sitemap comes from the `@astrojs/sitemap` integration in `astro.config.ts`; change their source, never their output in `dist/`.
 
 Posts, notes, and tag copy live under `src/content/` and are typed by `src/content.config.ts`; the file path is the slug, so moving a file changes a public URL.
-Draft posts (`draft: true`) must stay out of production pages, RSS, and OG images.
 Keep post and note prose in its existing one-paragraph-per-line form; sentence-per-line applies to repository docs and Compound Engineering artifacts, not to published content.
 Do not rewrite Doug's published prose unless the task is an edit to that post.
 

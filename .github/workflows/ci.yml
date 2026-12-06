@@ -41,6 +41,9 @@ jobs:
       - name: Run Astro build
         run: pnpm build
 
+      - name: Draft posts stay out of production
+        run: pnpm test:drafts
+
         # Unicode and "_" slugs must still yield a schema-valid AI Catalog
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog
