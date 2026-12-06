@@ -1,6 +1,5 @@
 # Compound Engineering -- repo config
 # ce-config-template-version: 3
-# Copy to .compound-engineering/config.yaml in your project root (team defaults).
 # Optional override: .compound-engineering/config.local.yaml, same keys.
 # Ordinary keys: local wins when set, then this file, then the skill default.
 # docs_root is repo layout -- set it only here; local docs_root is ignored.

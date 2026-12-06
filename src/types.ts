@@ -28,7 +28,6 @@ export interface SiteMeta {
 	title: string;
 }
 
-/** Webmentions */
 export interface WebmentionsFeed {
 	children: WebmentionsChildren[];
 	name: string;

@@ -6,7 +6,6 @@ import { siteConfig } from "@/site.config";
 import { collectionDateSort } from "@/utils/date";
 import { urnSegments } from "@/utils/urn";
 
-/** AgentReady AR-FIND-04: one manifest of the agent-facing resources this site ships. */
 export const GET: APIRoute = async ({ site }) => {
 	const url = (path: string) => new URL(path, site).href;
 	const host = new URL(siteConfig.url).hostname;

@@ -5,7 +5,6 @@ import { getAllPosts } from "@/data/post";
 import { siteConfig } from "@/site.config";
 import { collectionDateSort } from "@/utils/date";
 
-/** AgentReady AR-READ-07: a lean, described index of the site's key pages. */
 export const GET: APIRoute = async ({ site }) => {
 	const url = (path: string) => new URL(path, site).href;
 	const link = (title: string, path: string, description?: string) =>
