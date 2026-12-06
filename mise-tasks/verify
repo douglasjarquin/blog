@@ -2,6 +2,7 @@
 #MISE description="Run the canonical repository verification checks"
 set -euo pipefail
 cd "$(dirname "$0")/.."
+pnpm check:scripts
 pnpm astro check
 pnpm build
 pnpm test:drafts
