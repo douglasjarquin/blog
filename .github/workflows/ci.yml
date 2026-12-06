@@ -34,6 +34,9 @@ jobs:
         run: pnpm install
 
         # use astro check for issues
+      - name: Reject hand-written JavaScript
+        run: pnpm check:scripts
+
       - name: Run Astro check
         run: pnpm astro check
 

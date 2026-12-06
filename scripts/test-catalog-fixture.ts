@@ -1,6 +1,4 @@
-// Build a throwaway copy of the site with Unicode and "_" slugs, then check the AI Catalog.
-// Proves `pnpm build` (including the strict ARD schema check) passes for slugs Astro allows,
-// without ever adding a test post to the real content tree.
+// Throwaway copy with Unicode and "_" slugs. The real content tree stays free of test posts.
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,14 +8,14 @@ const root = resolve(import.meta.dirname, "..");
 const skip = new Set(["node_modules", "dist", ".git", ".astro"]);
 const work = mkdtempSync(join(tmpdir(), "blog-catalog-fixture-"));
 
-const post = (title) =>
+const post = (title: string) =>
 	`---\ntitle: "${title}"\ndescription: "Catalog fixture."\npublishDate: "2026-01-01"\n---\n\nFixture.\n`;
-const fixtures = {
+const fixtures: Record<string, string> = {
 	"src/content/post/café.md": post("Unicode fixture"),
 	"src/content/post/under_score.md": post("Underscore fixture"),
 	"src/content/note/ñandú.md": `---\ntitle: "Unicode note fixture"\npublishDate: "2026-01-01T00:00:00Z"\n---\n\nFixture.\n`,
 };
-const expected = {
+const expected: Record<string, string> = {
 	"urn:air:www.douglasjarquin.com:post:caf_C3_A9":
 		"https://www.douglasjarquin.com/posts/caf%C3%A9.md",
 	"urn:air:www.douglasjarquin.com:post:under_5Fscore":
@@ -27,7 +25,7 @@ const expected = {
 };
 
 let failed = false;
-const fail = (message) => {
+const fail = (message: string) => {
 	console.error(`FAIL ${message}`);
 	failed = true;
 };
@@ -35,7 +33,10 @@ const fail = (message) => {
 try {
 	cpSync(root, work, {
 		recursive: true,
-		filter: (src) => !skip.has(relative(root, src).split(/[\\/]/)[0]),
+		filter: (src) => {
+			const top = relative(root, src).split(/[\\/]/)[0];
+			return !top || !skip.has(top);
+		},
 	});
 	symlinkSync(join(root, "node_modules"), join(work, "node_modules"), "dir");
 	for (const [file, body] of Object.entries(fixtures)) writeFileSync(join(work, file), body);
@@ -46,12 +47,12 @@ try {
 		? spawnSync(process.execPath, [pnpm, "build"], { cwd: work, encoding: "utf8" })
 		: spawnSync("pnpm", ["build"], { cwd: work, encoding: "utf8" });
 	if (build.status !== 0) {
-		process.stderr.write(build.stdout + build.stderr);
+		process.stderr.write(`${build.stdout ?? ""}${build.stderr ?? ""}`);
 		fail(`pnpm build exited ${build.status} with fixture slugs`);
 	} else {
 		const { entries } = JSON.parse(
 			readFileSync(join(work, "dist/.well-known/ai-catalog.json"), "utf8"),
-		);
+		) as { entries: { identifier: string; url: string }[] };
 		const byId = new Map(entries.map((entry) => [entry.identifier, entry.url]));
 		if (byId.size !== entries.length) fail("catalog identifiers are not unique");
 		for (const [identifier, url] of Object.entries(expected)) {

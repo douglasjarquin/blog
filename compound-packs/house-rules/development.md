@@ -14,9 +14,6 @@ Use an existing mise task for repository commands.
 If the command needs a new entry point, add a file task under mise-tasks/.
 Do not create one-off scripts.
 Keep reusable implementation code and tests with the code they support.
-Use TypeScript for new code you would otherwise write in JavaScript, including scripts, tests, and tooling.
-Do not add hand-written .mjs files.
-Use the repository's supported TypeScript runtime and type-checking workflow.
 
 The site is fully static: Astro 7 renders to `dist/`, GitHub Actions deploys it to GitHub Pages, and Cloudflare proxies it.
 Do not add a server runtime, adapter, Wrangler config, or client-side dependency for something a build-time page can produce.
