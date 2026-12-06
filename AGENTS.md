@@ -32,9 +32,10 @@ Search is production-only. After a build, `mise run preview` is the way to try i
 
 ## Checks
 
-| Rule                                                   | Enforced by                                                             |
-| :----------------------------------------------------- | :---------------------------------------------------------------------- |
-| A `draft: true` post stays out of the production build | `pnpm test:drafts` after `pnpm build`. `mise run verify` and CI run it. |
+| Rule                                                                                 | Enforced by                                                                      |
+| :----------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| A `draft: true` post stays out of the production build                               | `pnpm test:drafts` after `pnpm build`. `mise run verify` and CI run it.          |
+| Markdown mirrors use a full ISO `Published` time, and `llms.txt` is `rel="llms-txt"` | `pnpm test:agent-discovery` after `pnpm build`. `mise run verify` and CI run it. |
 
 ## Content
 
