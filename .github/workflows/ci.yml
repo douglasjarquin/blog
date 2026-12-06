@@ -50,6 +50,9 @@ jobs:
       - name: Agent discovery output
         run: pnpm test:agent-discovery
 
+      - name: Tailwind ignores agent docs
+        run: pnpm test:tailwind-source
+
         # Unicode and "_" slugs must still yield a schema-valid AI Catalog
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog

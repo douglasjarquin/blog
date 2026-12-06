@@ -7,5 +7,6 @@ pnpm astro check
 pnpm build
 pnpm test:drafts
 pnpm test:agent-discovery
+pnpm test:tailwind-source
 pnpm test:catalog
 pnpm check

@@ -37,6 +37,7 @@ Search is production-only. After a build, `mise run preview` is the way to try i
 | A `draft: true` post stays out of the production build                                                                                 | `pnpm test:drafts` after `pnpm build`. `mise run verify` and CI run it.          |
 | Markdown mirrors use a full ISO `Published` time, and `llms.txt` is `rel="llms-txt"`                                                   | `pnpm test:agent-discovery` after `pnpm build`. `mise run verify` and CI run it. |
 | Scripts are TypeScript run with `node`. Hand-written `.js`, `.mjs`, and `.cjs` are rejected. `.prettierrc.js` is the config exception. | `pnpm check:scripts`. `mise run verify` and CI run it.                           |
+| Tailwind does not emit utilities from agent docs                                                                                       | `pnpm test:tailwind-source` after `pnpm build`. `mise run verify` and CI run it. |
 
 ## Content
 
