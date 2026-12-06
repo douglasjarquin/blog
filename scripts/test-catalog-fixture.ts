@@ -1,4 +1,3 @@
-// Throwaway copy with Unicode and "_" slugs. The real content tree stays free of test posts.
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -41,10 +40,9 @@ try {
 	symlinkSync(join(root, "node_modules"), join(work, "node_modules"), "dir");
 	for (const [file, body] of Object.entries(fixtures)) writeFileSync(join(work, file), body);
 
-	// Reuse the pnpm that invoked this script (CI pins pnpm 10); fall back to PATH.
-	const pnpm = process.env.npm_execpath;
-	const build = pnpm
-		? spawnSync(process.execPath, [pnpm, "build"], { cwd: work, encoding: "utf8" })
+	const launchedBy = process.env.npm_execpath;
+	const build = launchedBy
+		? spawnSync(process.execPath, [launchedBy, "build"], { cwd: work, encoding: "utf8" })
 		: spawnSync("pnpm", ["build"], { cwd: work, encoding: "utf8" });
 	if (build.status !== 0) {
 		process.stderr.write(`${build.stdout ?? ""}${build.stderr ?? ""}`);

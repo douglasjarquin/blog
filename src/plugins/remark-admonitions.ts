@@ -8,19 +8,13 @@ import { visit } from "unist-util-visit";
 import type { AdmonitionType } from "@/types";
 import { h, isNodeDirective } from "../utils/remark";
 
-// Supported admonition types
 const Admonitions = new Set<AdmonitionType>(["tip", "note", "important", "caution", "warning"]);
 
-/** Checks if a string is a supported admonition type. */
 function isAdmonition(s: string): s is AdmonitionType {
 	return Admonitions.has(s as AdmonitionType);
 }
 
-/**
- * From Astro Starlight:
- * Transforms directives not supported back to original form as it can break user content and result in 'broken' output.
- */
-function transformUnhandledDirective(
+function restoreDirectiveMarkdown(
 	node: LeafDirective | TextDirective,
 	index: number,
 	parent: Parent,
@@ -43,7 +37,7 @@ export const remarkAdmonitions: Plugin<[], Root> = () => (tree) => {
 	visit(tree, (node, index, parent) => {
 		if (!parent || index === undefined || !isNodeDirective(node)) return;
 		if (node.type === "textDirective" || node.type === "leafDirective") {
-			transformUnhandledDirective(node, index, parent);
+			restoreDirectiveMarkdown(node, index, parent);
 			return;
 		}
 
@@ -53,7 +47,6 @@ export const remarkAdmonitions: Plugin<[], Root> = () => (tree) => {
 		let title: string = admonitionType;
 		let titleNode: PhrasingContent[] = [{ type: "text", value: title }];
 
-		// Check if there's a custom title
 		const firstChild = node.children[0];
 		if (
 			firstChild?.type === "paragraph" &&
@@ -63,11 +56,9 @@ export const remarkAdmonitions: Plugin<[], Root> = () => (tree) => {
 		) {
 			titleNode = firstChild.children;
 			title = mdastToString(firstChild.children);
-			// The first paragraph contains a custom title, we can safely remove it.
 			node.children.splice(0, 1);
 		}
 
-		// Do not change prefix to AD, ADM, or similar, adblocks will block the content inside.
 		const admonition = h(
 			"aside",
 			{ "aria-label": title, class: "admonition", "data-admonition-type": admonitionType },

@@ -33,14 +33,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-        # use astro check for issues
       - name: Reject hand-written JavaScript
         run: pnpm check:scripts
 
       - name: Run Astro check
         run: pnpm astro check
 
-        # ensure build works
       - name: Run Astro build
         run: pnpm build
 
@@ -50,6 +48,8 @@ jobs:
       - name: Agent discovery output
         run: pnpm test:agent-discovery
 
-        # Unicode and "_" slugs must still yield a schema-valid AI Catalog
+      - name: Tailwind ignores agent docs
+        run: pnpm test:tailwind-source
+
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog

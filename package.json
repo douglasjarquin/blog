@@ -13,6 +13,7 @@
 		"test:catalog": "node scripts/test-catalog-fixture.ts",
 		"test:drafts": "node scripts/assert-published-drafts.ts",
 		"test:agent-discovery": "node scripts/assert-agent-discovery.ts",
+		"test:tailwind-source": "node scripts/assert-tailwind-source.ts",
 		"preview": "astro preview",
 		"check": "astro check && biome check",
 		"lint": "biome check --write",

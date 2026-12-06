@@ -1,5 +1,5 @@
 import { h as _h, type Properties } from "hastscript";
-import type { Node, Paragraph as P } from "mdast";
+import type { Node, Paragraph as P, RootContent } from "mdast";
 import type { Directives } from "mdast-util-directive";
 
 declare module "mdast" {
@@ -9,7 +9,6 @@ declare module "mdast" {
 	}
 }
 
-/** Checks if a node is a directive. */
 export function isNodeDirective(node: Node): node is Directives {
 	return (
 		node.type === "containerDirective" ||
@@ -18,12 +17,10 @@ export function isNodeDirective(node: Node): node is Directives {
 	);
 }
 
-/** From Astro Starlight: Function that generates an mdast HTML tree ready for conversion to HTML by rehype. */
-// biome-ignore lint/suspicious/noExplicitAny: allow any children
-export function h(el: string, attrs: Properties = {}, children: any[] = []): P {
+export function h(el: string, attrs: Properties = {}, children: RootContent[] = []): P {
 	const { properties, tagName } = _h(el, attrs);
 	return {
-		children,
+		children: children as P["children"],
 		data: { hName: tagName, hProperties: properties },
 		type: "paragraph",
 	};

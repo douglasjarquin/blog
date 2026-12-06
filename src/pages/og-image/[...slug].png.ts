@@ -9,7 +9,6 @@ import { siteConfig } from "@/site.config";
 import { getFormattedDate } from "@/utils/date";
 
 const ogOptions: SatoriOptions = {
-	// debug: true,
 	fonts: [
 		{
 			data: Buffer.from(RobotoMono),

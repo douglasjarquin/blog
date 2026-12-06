@@ -50,7 +50,6 @@ export default {
 								},
 							},
 						},
-						/* Table */
 						"tbody tr": {
 							borderBottomWidth: "none",
 						},

@@ -1,6 +1,4 @@
 ---
-// Heavy inspiration taken from Astro Starlight -> https://github.com/withastro/starlight/blob/main/packages/starlight/components/Search.astro
-
 import "@/styles/blocks/search.css";
 ---
 
@@ -36,22 +34,22 @@ import "@/styles/blocks/search.css";
 		<div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6">
 			<button
 				class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700"
-				data-close-modal>Close</button
+				data-close-modal
 			>
-			{
-				import.meta.env.DEV ? (
-					<div class="mx-auto text-center">
-						<p>
-							Search is only available in production builds. <br />
-							Try building and previewing the site to test it out locally.
-						</p>
-					</div>
-				) : (
-					<div class="search-container">
-						<div id="pagefind-search" />
-					</div>
-				)
-			}
+				Close
+			</button>
+			{import.meta.env.DEV ? (
+				<div class="mx-auto text-center">
+					<p>
+						Search is only available in production builds. <br />
+						Try building and previewing the site to test it out locally.
+					</p>
+				</div>
+			) : (
+				<div class="search-container">
+					<div id="pagefind-search" />
+				</div>
+			)}
 		</div>
 	</dialog>
 </site-search>
@@ -72,7 +70,6 @@ import "@/styles/blocks/search.css";
 			this.#dialogFrame = this.querySelector(".dialog-frame");
 			this.#controller = new AbortController();
 
-			// Set up events
 			if (this.#openBtn) {
 				this.#openBtn.addEventListener("click", this.openModal);
 				this.#openBtn.disabled = false;
@@ -94,7 +91,6 @@ import "@/styles/blocks/search.css";
 				console.warn("Dialog not found");
 			}
 
-			// only add pagefind in production
 			if (import.meta.env.DEV) return;
 			const onIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
 			onIdle(async () => {
@@ -110,7 +106,6 @@ import "@/styles/blocks/search.css";
 		}
 
 		connectedCallback() {
-			// window events, requires cleanup
 			window.addEventListener("keydown", this.onWindowKeydown, { signal: this.#controller.signal });
 		}
 
@@ -133,9 +128,7 @@ import "@/styles/blocks/search.css";
 		closeModal = () => this.#dialog?.close();
 
 		onWindowClick = (event: MouseEvent) => {
-			// check if it's a link
 			const isLink = "href" in (event.target || {});
-			// make sure the click is either a link or outside of the dialog
 			if (
 				isLink ||
 				(document.body.contains(event.target as Node) &&
@@ -150,7 +143,6 @@ import "@/styles/blocks/search.css";
 				console.warn("Dialog not found");
 				return;
 			}
-			// check if it's the Control+K or ⌘+K shortcut
 			if ((e.metaKey === true || e.ctrlKey === true) && e.key === "k") {
 				this.#dialog.open ? this.closeModal() : this.openModal();
 				e.preventDefault();

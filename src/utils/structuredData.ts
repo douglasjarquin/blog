@@ -1,13 +1,11 @@
 import type { CollectionEntry } from "astro:content";
 import { siteConfig } from "@/site.config";
 
-/** Absolute URL on this site for a root-relative path. */
 const siteUrl = (path: string) => new URL(path, siteConfig.url).href;
 
 const personId = siteUrl("/#person");
 const websiteId = siteUrl("/#website");
 
-/** Only facts already published on the About page. */
 const person = {
 	"@type": "Person",
 	"@id": personId,

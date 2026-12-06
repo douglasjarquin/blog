@@ -9,22 +9,20 @@ export const remarkGithubCard: Plugin<[], Root> = () => (tree) => {
 	visit(tree, (node, index, parent) => {
 		if (!parent || index === undefined || !isNodeDirective(node)) return;
 
-		// We only want a leaf directive named DIRECTIVE_NAME
 		if (node.type !== "leafDirective" || node.name !== DIRECTIVE_NAME) return;
 
 		let repoName = node.attributes?.repo ?? node.attributes?.user ?? null;
-		if (!repoName) return; // Leave the directive as-is if no repo is provided
+		if (!repoName) return;
 
-		repoName = repoName.endsWith("/") ? repoName.slice(0, -1) : repoName; // Remove trailing slash
+		repoName = repoName.endsWith("/") ? repoName.slice(0, -1) : repoName;
 		repoName = repoName.startsWith("https://github.com/")
 			? repoName.replace("https://github.com/", "")
-			: repoName; // Remove leading URL
+			: repoName;
 
 		const repoParts = repoName.split("/");
 		const SimpleUUID = `GC-${crypto.randomUUID()}`;
 		const realUrl = `https://github.com/${repoName}`;
 
-		// If its a repo link
 		if (repoParts.length > 1) {
 			const script = h("script", {}, [
 				{
@@ -93,10 +91,7 @@ export const remarkGithubCard: Plugin<[], Root> = () => (tree) => {
 					script,
 				]),
 			);
-		}
-
-		// If its a user link
-		else if (repoParts.length === 1) {
+		} else if (repoParts.length === 1) {
 			const script = h("script", {}, [
 				{
 					type: "text",
@@ -129,7 +124,7 @@ export const remarkGithubCard: Plugin<[], Root> = () => (tree) => {
 					h("div", { class: "gh-title title" }, [
 						h("span", { class: "gh-avatar" }),
 						h("a", { class: "gh-text not-prose site-link", href: realUrl }, [
-							{ type: "text", value: repoParts[0] },
+							{ type: "text", value: repoName },
 						]),
 						h("span", { class: "gh-icon" }),
 					]),
