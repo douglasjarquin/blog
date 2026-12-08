@@ -1,6 +1,6 @@
 # Browse posts by tag
 
-Browse posts by tag lets a visitor open `/tags/`, see every published tag with a post count, open `/tags/<tag>/` from a post, the posts index, or a direct URL, and see the posts listed for that tag.
+Browse posts by tag lets a visitor open `/tags/`, see every published tag with a post count, open `/tags/<tag>/` from the tags index, a post, the posts index, or a direct URL, and see the posts listed for that tag.
 
 ## Sub-features
 
@@ -14,6 +14,7 @@ Browse posts by tag lets a visitor open `/tags/`, see every published tag with a
 ## How to get to it (user POV)
 
 - Open `/tags/` directly.
+- From `/tags/`, choose a `#tag`, for example `#life`, to open `/tags/life/`.
 - Open `/tags/<tag>/` directly, for example `/tags/life/`.
 - From a post, choose a `#tag` under `Post tags`.
 - Choose `Blog` in the `Main menu` or footer, then choose a `#tag` in the Tags list on `/posts/`.
@@ -32,6 +33,9 @@ Preconditions:
   The document title is `All Tags • Douglas Jarquin`.
   The page heading is `Tags`.
 - **Index listing.** On `/tags/`, the list is `#life` `- 2 Posts`, `#hello` `- 1 Post`, `#apps` `- 1 Post`, `#setup` `- 1 Post`, and `#ai` `- 1 Post`.
+- **Index entry.** On `/tags/`, choose `#life`.
+  The tag page at `/tags/life/` loads.
+  The page heading is `Posts about life`.
 - **Direct tag.** Open `/tags/life/`.
   The document title is `Posts about life • Douglas Jarquin`.
   The page heading is `Posts about life`.
@@ -67,7 +71,7 @@ Preconditions:
   Tags is not a menu item.
   On `/tags/` and `/tags/<tag>/`, no `Main menu` link has `aria-current="page"`.
 - Home has no tag links.
-  Reach this feature from a post's `Post tags`, from the `Tags` list on `/posts/`, or by opening `/tags/` or `/tags/<tag>/` directly.
+  Reach this feature from a post's `Post tags`, from the `Tags` list on `/posts/`, from `/tags/` by choosing a `#tag`, or by opening `/tags/` or `/tags/<tag>/` directly.
 - The `Tags` heading on `/posts/` is not a link.
   That page lists `#life`, `#ai`, `#apps`, `#setup`, and `#hello` in that order.
   `/tags/` lists the same tags in a different order: `#life`, `#hello`, `#apps`, `#setup`, `#ai`.

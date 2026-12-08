@@ -59,4 +59,4 @@ Name only user paths, stable handles, required state, commands, and observable p
 - [Read a post](./read-post.md) covers opening a published post from the home table, posts index, tags, RSS, and direct URL, plus Markdown, drafts, and missing slugs.
 - [Read a note](./read-note.md) covers opening a published note from the home list, notes index, notes RSS, and direct URL, plus Markdown and missing slugs.
 - [Read About](./read-about.md) covers opening the About page from the home lead, main menu, footer, and direct URL, plus Now, Uses, and the `/tools/` redirect.
-- [Browse posts by tag](./browse-posts-by-tag.md) covers the tags index, a tag page, and reaching those pages from a post, the posts index, and a direct URL.
+- [Browse posts by tag](./browse-posts-by-tag.md) covers the tags index, a tag page, and reaching those pages from the tags index, a post, the posts index, and a direct URL.
