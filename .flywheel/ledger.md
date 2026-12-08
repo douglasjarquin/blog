@@ -5,3 +5,4 @@
 | 2026-12-03 | feature-maps | docs/features/README.md + docs/features/read-post.md | proposed | 2026-12-04 | Bootstrap feature maps (index + read-post). Base main SHA 06efd655d893d2de01957e801120228679ec86bd. |
 | 2026-12-04 | feature-maps | docs/features/read-note.md | proposed | 2026-12-05 | Rollout: add read-note map. Base main SHA da5413c7b33656a438a4d532c6840327f911ecee. |
 | 2026-12-05 | feature-maps | docs/features/read-about.md | proposed | 2026-12-06 | Rollout: add read-about map. Base main SHA 49f8a1d6e25c6b5a18c138ebefd149f48ea98dff. |
+| 2026-12-08 | feature-maps | docs/features/browse-posts-by-tag.md | proposed | 2026-12-09 | Rollout: add browse-posts-by-tag map. Base main SHA 3cb09876cd08e11445369a460ac0d62926024397. |
