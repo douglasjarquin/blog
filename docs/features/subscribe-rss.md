@@ -37,7 +37,8 @@ Preconditions:
 - **Posts items.** The posts feed has 7 items, in this order: `Hello world! (again)`, `My default apps of 2024`, `Two is one. One is none.`, `The butt eval`, `Positive constraints`, `Holding Straws`, `Rebuilding a personal site without rewriting the archive`.
   The `Positive constraints` item link is `https://www.douglasjarquin.com/posts/2026/11/12/positive-constraints/`.
   Its description is `Limits force decisions. Manufacture them on purpose: word limits, smaller budgets, hard deadlines.`
-  Its `pubDate` is `Thu, 12 Nov 2026 00:00:00 GMT`.
+  Its `pubDate` is `Thu, 12 Nov 2026 00:00:00 GMT` for live and other UTC builds only.
+  A local `mise run build` in America/New_York emits `Thu, 12 Nov 2026 05:00:00 GMT`; do not treat that as a failure.
   The feed does not contain `Bitcoin price prediction`.
 - **Notes feed.** Open `/notes/rss.xml`.
   Status is `200`.
@@ -86,7 +87,7 @@ Preconditions:
   The `Douglas Jarquin` site header is not present.
 - Live `/rss.xml` and `/notes/rss.xml` respond with `Content-Type: application/xml`.
   Local `mise run preview` responds with `Content-Type: text/xml`.
-  The XML body is the same on live and this UTC preview.
+  The XML body matches live only for UTC builds (`pubDate` hours shift on non-UTC builds).
 - HTML pages observed on the live site use a trailing slash.
   Feed files do not.
   Live `/rss.xml/` and `/notes/rss.xml/` return status `404`.
