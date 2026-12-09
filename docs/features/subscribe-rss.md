@@ -87,7 +87,8 @@ Preconditions:
   The `Douglas Jarquin` site header is not present.
 - Live `/rss.xml` and `/notes/rss.xml` respond with `Content-Type: application/xml`.
   Local `mise run preview` responds with `Content-Type: text/xml`.
-  The XML body matches live only for UTC builds (`pubDate` hours shift on non-UTC builds).
+  The `/rss.xml` body matches live only for UTC builds; post `pubDate` hours shift 5 hours in EST and 4 in EDT.
+  The `/notes/rss.xml` body matches live regardless of build timezone.
 - HTML pages observed on the live site use a trailing slash.
   Feed files do not.
   Live `/rss.xml/` and `/notes/rss.xml/` return status `404`.
