@@ -61,3 +61,4 @@ Name only user paths, stable handles, required state, commands, and observable p
 - [Read About](./read-about.md) covers opening the About page from the home lead, main menu, footer, and direct URL, plus Now, Uses, and the `/tools/` redirect.
 - [Browse posts by tag](./browse-posts-by-tag.md) covers the tags index, a tag page, and reaching those pages from the tags index, a post, the posts index, and a direct URL.
 - [Subscribe to RSS](./subscribe-rss.md) covers the posts feed at `/rss.xml`, the notes feed at `/notes/rss.xml`, discovery from the page head, `/llms.txt`, and the AI Catalog, plus drafts omitted from the posts feed.
+- [Site search](./site-search.md) covers the missing Search control on HTML pages, the production index files at `/pagefind/pagefind.js` and `/pagefind/pagefind-entry.json`, and the 404 for `/search/` and `/pagefind/`.
