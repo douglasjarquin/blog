@@ -36,6 +36,9 @@ jobs:
       - name: Reject hand-written JavaScript
         run: pnpm check:scripts
 
+      - name: Pages artifact includes hidden files
+        run: pnpm check:pages
+
       - name: Run Astro check
         run: pnpm astro check
 

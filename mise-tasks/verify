@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 pnpm check:scripts
+pnpm check:pages
 pnpm astro check
 pnpm build
 pnpm test:drafts
