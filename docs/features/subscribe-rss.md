@@ -8,6 +8,7 @@ Subscribe to RSS lets a visitor read the posts feed at `/rss.xml` and the notes 
 - `rss-notes` (manual) serves the notes feed at `/notes/rss.xml`.
 - `rss-discover` (manual) advertises both feeds from HTML pages, `/llms.txt`, and the AI Catalog.
 - `rss-items` (manual) lists published posts and notes with titles, links, and dates.
+- `rss-dates` (automated) checks that every `pubDate` has a clock, and that each note's `pubDate` is the frontmatter instant in GMT. `pnpm test:rss`.
 - `rss-draft` (automated) keeps draft posts off `/rss.xml`. Covered by `pnpm test:drafts`.
 
 ## How to get to it (user POV)

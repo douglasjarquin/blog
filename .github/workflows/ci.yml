@@ -51,5 +51,8 @@ jobs:
       - name: Tailwind ignores agent docs
         run: pnpm test:tailwind-source
 
+      - name: RSS dates keep their clock
+        run: pnpm test:rss
+
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog

@@ -38,6 +38,7 @@ Search is production-only. After a build, `mise run preview` is the way to try i
 | Markdown mirrors use a full ISO `Published` time, and `llms.txt` is `rel="llms-txt"`                                                   | `pnpm test:agent-discovery` after `pnpm build`. `mise run verify` and CI run it. |
 | Scripts are TypeScript run with `node`. Hand-written `.js`, `.mjs`, and `.cjs` are rejected. `.prettierrc.js` is the config exception. | `pnpm check:scripts`. `mise run verify` and CI run it.                           |
 | Tailwind does not emit utilities from agent docs                                                                                       | `pnpm test:tailwind-source` after `pnpm build`. `mise run verify` and CI run it. |
+| RSS `pubDate` values keep a clock, and a note's date is its frontmatter instant                                                        | `pnpm test:rss` after `pnpm build`. `mise run verify` and CI run it.             |
 
 ## Content
 
