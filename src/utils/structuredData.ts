@@ -58,7 +58,4 @@ export function postStructuredData(post: CollectionEntry<"post">) {
 	};
 }
 
-/** Serialize for an inline JSON-LD script without letting content close the tag. */
-export function serializeJsonLd(data: object) {
-	return JSON.stringify(data).replace(/</g, "\\u003c");
-}
+export { serializeJsonLd } from "./serializeJsonLd";

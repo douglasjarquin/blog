@@ -39,6 +39,9 @@ jobs:
       - name: Pages artifact includes hidden files
         run: pnpm check:pages
 
+      - name: JSON-LD cannot close its script tag
+        run: pnpm check:jsonld
+
       - name: Run Astro check
         run: pnpm astro check
 

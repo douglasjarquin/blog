@@ -40,6 +40,7 @@ Search is production-only. After a build, `mise run preview` is the way to try i
 | Tailwind does not emit utilities from agent docs                                                                                       | `pnpm test:tailwind-source` after `pnpm build`. `mise run verify` and CI run it. |
 | RSS `pubDate` values keep a clock, and a note's date is its frontmatter instant                                                        | `pnpm test:rss` after `pnpm build`. `mise run verify` and CI run it.             |
 | The GitHub Pages artifact includes `dist/.well-known/`                                                                                 | `pnpm check:pages`. `mise run verify` and CI run it.                             |
+| Inline JSON-LD escapes `<` so the string cannot close the script tag                                                                  | `pnpm check:jsonld`. `mise run verify` and CI run it.                            |
 
 ## Content
 
