@@ -23,7 +23,7 @@ Posts, notes, and tag copy live under `src/content/` and are typed by `src/conte
 Keep post and note prose in its existing one-paragraph-per-line form; sentence-per-line applies to repository docs and Compound Engineering artifacts, not to published content.
 Do not rewrite Doug's published prose unless the task is an edit to that post.
 
-Verify with `mise run verify`; the task runs the same commands CI uses (`pnpm astro check`, `pnpm build` (which also runs Pagefind and validates the AI Catalog), and `pnpm test:catalog`) plus `pnpm check` for Biome.
+Verify with `mise run verify`. It runs the checks in that task, which are the same checks CI runs, then `pnpm check` for Biome.
 Search works only in a production build, so check it with `mise run build` then `mise run preview`, not `mise run dev`.
 Capture before and after screenshots in light and dark mode for visual changes.
 
