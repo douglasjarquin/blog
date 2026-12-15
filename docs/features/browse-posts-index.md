@@ -19,6 +19,7 @@ Browse the posts index lets a visitor open `/posts/` and `/notes/`, see every pu
 - Choose `Notes` in the `Main menu` or footer to open `/notes/`.
 - From `/`, choose `Posts` (the section heading) to open `/posts/`.
 - From `/`, choose `Notes` (the section heading) to open `/notes/`.
+- From a post, choose `← All posts` to open `/posts/`.
 
 ## Driving it with a browser
 
@@ -49,6 +50,9 @@ Preconditions:
   The posts index loads.
 - **Home notes heading.** On `/`, choose `Notes` (the heading is a link to `/notes/`).
   The notes index loads.
+- **Post back link.** Open `/posts/2026/11/12/positive-constraints/`.
+  Choose `← All posts`.
+  The posts index at `/posts/` loads.
 - **Rendered posts.** On `/posts/`, the intro is `Things I've written down so I can find them again.`
   Year headings are `2026`, `2025`, and `2024`.
   There is no `Pinned` heading.
