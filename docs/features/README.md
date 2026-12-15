@@ -63,3 +63,4 @@ Name only user paths, stable handles, required state, commands, and observable p
 - [Subscribe to RSS](./subscribe-rss.md) covers the posts feed at `/rss.xml`, the notes feed at `/notes/rss.xml`, discovery from the page head, `/llms.txt`, and the AI Catalog, plus drafts omitted from the posts feed.
 - [Site search](./site-search.md) covers the missing Search control on HTML pages, the production index files at `/pagefind/pagefind.js` and `/pagefind/pagefind-entry.json`, and the 404 for `/search/` and `/pagefind/`.
 - [Read Home](./read-home.md) covers opening `/` from the brand, site title, main menu, footer, and direct URL, plus the greeting, recent posts table, notes list, and missing `/home/` and `/index.md`.
+- [Browse the posts index](./browse-posts-index.md) covers the `/posts/` and `/notes/` listing pages, reaching them from the Main menu, footer, Home, and a direct URL, plus a missing page number.
