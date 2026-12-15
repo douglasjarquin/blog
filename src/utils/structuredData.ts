@@ -50,7 +50,7 @@ export function postStructuredData(post: CollectionEntry<"post">) {
 		mainEntityOfPage: url,
 		datePublished: publishDate.toISOString(),
 		dateModified: (updatedDate ?? publishDate).toISOString(),
-		image: siteUrl(ogImage ?? "/social-card.png"),
+		image: siteUrl(ogImage ?? `/og-image/${post.id}.png`),
 		inLanguage: siteConfig.lang,
 		keywords: tags,
 		author: person,
