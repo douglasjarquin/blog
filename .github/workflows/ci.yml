@@ -60,5 +60,8 @@ jobs:
       - name: RSS dates keep their clock
         run: pnpm test:rss
 
+      - name: /tools/ refreshes to /uses/
+        run: pnpm test:tools
+
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog

@@ -11,5 +11,6 @@ pnpm test:drafts
 pnpm test:agent-discovery
 pnpm test:tailwind-source
 pnpm test:rss
+pnpm test:tools
 pnpm test:catalog
 pnpm check

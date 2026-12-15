@@ -17,6 +17,7 @@
 		"test:agent-discovery": "node scripts/assert-agent-discovery.ts",
 		"test:tailwind-source": "node scripts/assert-tailwind-source.ts",
 		"test:rss": "node scripts/assert-rss-dates.ts",
+		"test:tools": "node scripts/assert-tools-redirect.ts",
 		"preview": "astro preview",
 		"check": "astro check && biome check",
 		"lint": "biome check --write",

@@ -9,6 +9,7 @@ Read About lets a visitor open `/about/`, see the portrait and bio, follow Now f
 - `about-now` (manual) lists the Now teaser on About and opens `/now/`.
 - `now-render` (manual) shows the Now heading, last-updated line, and current items.
 - `uses-open` (manual) opens Uses from Now, from a direct URL, and from `/tools/`.
+- `tools-refresh` (automated) checks that the built `/tools/` page is a 0-second meta refresh to `/uses/`. `pnpm test:tools`.
 - `uses-render` (manual) shows the tools list and the 2024 default-apps link.
 - `about-elsewhere` (manual) lists GitHub, LinkedIn, and X.
 
