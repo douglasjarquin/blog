@@ -56,7 +56,7 @@ If you changed any URLs despite your best intentions (maybe the old site had a `
 
 Your RSS feed deserves special treatment. A lot of readers still use RSS (more than you think), and the feed URL is often something people have had in their reader for years. If you can keep the feed at the same path, do it. If you can't, at minimum serve a redirect from the old path.
 
-One thing people miss: the feed content itself can break even if the URL stays the same. If the new site generates slightly different HTML for post content, some RSS readers will re-surface old posts as new. This isn't catastrophic, but it's annoying for your subscribers. Check what the feed outputs before you flip the switch.
+One thing people miss: the feed content itself can break even if the URL stays the same. Readers treat an item as new when its guid changes — which happens if post URLs change, or if the new generator doesn't keep a stable guid. Slightly different HTML with the same guid should not duplicate items. This isn't catastrophic, but it's annoying for your subscribers. Check what the feed outputs before you flip the switch.
 
 Sitemaps matter less in practice than the SEO industry would have you believe, but regenerate yours and submit it anyway. It's a ten-minute task and it gives crawlers a clean starting point.
 

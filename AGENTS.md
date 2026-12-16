@@ -42,6 +42,7 @@ Search is production-only. After a build, `mise run preview` is the way to try i
 | The GitHub Pages artifact includes `dist/.well-known/`                                                                                 | `pnpm check:pages`. `mise run verify` and CI run it.                             |
 | Inline JSON-LD escapes `<` so the string cannot close the script tag                                                                   | `pnpm check:jsonld`. `mise run verify` and CI run it.                            |
 | `/tools/` is a static meta refresh to `/uses/`, with one redirect key                                                                  | `pnpm test:tools` after `pnpm build`. `mise run verify` and CI run it.           |
+| A published post advertises its generated Open Graph image, or its own `ogImage`                                                       | `pnpm test:og` after `pnpm build`. `mise run verify` and CI run it.              |
 
 ## Content
 
