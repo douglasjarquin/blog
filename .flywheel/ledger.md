@@ -11,3 +11,4 @@
 | 2026-12-14 | feature-maps | docs/features/read-home.md | proposed | 2026-12-15 | Rollout: add read-home map. Base main SHA cb4937f47751153a0138141862e9c24036b37f34. |
 | 2026-12-15 | feature-maps | docs/features/browse-posts-index.md | proposed | 2026-12-16 | Rollout: add browse-posts-index map. Base main SHA 04f810330022ab2063535ff37113ccd23835fad1. |
 | 2026-12-15 | seo | src/layouts/BlogPost.astro + src/utils/structuredData.ts | proposed | 2026-12-22 | Wire generated per-post Satori OG images (/og-image/<slug>.png) into post og:image, twitter:image, and BlogPosting JSON-LD image instead of /social-card.png. |
+| 2026-12-16 | feature-maps | docs/features/share-post-preview.md | proposed | 2026-12-17 | Rollout: add share-post-preview map (per-post OG images). Base main SHA f7e1600551a78e7256097f1accb36b5dfae93ffc. |
