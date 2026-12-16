@@ -63,5 +63,8 @@ jobs:
       - name: /tools/ refreshes to /uses/
         run: pnpm test:tools
 
+      - name: Posts advertise their OG image
+        run: pnpm test:og
+
       - name: Test AI Catalog identifiers with fixture slugs
         run: pnpm test:catalog
