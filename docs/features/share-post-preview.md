@@ -111,3 +111,5 @@ Preconditions:
 - `mise run test` does not cover these HTML pages or PNG files.
   It checks AI Catalog fixture slugs.
   `share-draft` is `automated` because `pnpm test:drafts` covers it.
+- `mise run verify` runs `pnpm test:og`, which checks for the expected image path in the built post’s `og:image` tag and JSON-LD script and checks that the generated PNG exists for posts without a custom image.
+  Check the BlogPosting `image` field, Twitter tags, HTTP status, and content type manually.
