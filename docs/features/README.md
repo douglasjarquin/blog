@@ -65,3 +65,4 @@ Name only user paths, stable handles, required state, commands, and observable p
 - [Read Home](./read-home.md) covers opening `/` from the brand, site title, main menu, footer, and direct URL, plus the greeting, recent posts table, notes list, and missing `/home/` and `/index.md`.
 - [Browse the posts index](./browse-posts-index.md) covers the `/posts/` and `/notes/` listing pages, reaching them from the Main menu, footer, Home, and a direct URL, plus a missing page number.
 - [Share a post preview](./share-post-preview.md) covers per-post images at `/og-image/<slug>.png` on a post's `og:image`, `twitter:image`, and BlogPosting JSON-LD `image`, the default `/social-card.png` on Home, Notes, and About, and a missing slug.
+- [Post OG images](./post-og-images.md) covers generated per-post PNG cards at `/og-image/<slug>.png`, post `og:image`, `twitter:image`, and `BlogPosting` JSON-LD `image` wiring, non-post `/social-card.png` fallback, and draft or missing URLs.
