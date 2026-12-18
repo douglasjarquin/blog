@@ -96,6 +96,10 @@ Preconditions:
   Local `mise run preview` returns status `404` for `/og-image` with no redirect.
 - Every live published post uses `/og-image/<slug>.png`.
   None of the 7 published posts uses `/social-card.png` as `og:image`.
+  TODO(verify): a published post with custom `ogImage` frontmatter uses that URL instead of `/og-image/<slug>.png`.
+- `/og-image/<slug>.png` URLs are omitted from `sitemap-0.xml`, `/llms.txt`, and `/.well-known/ai-catalog.json`.
+- `/og-image/<slug>.png` and `/social-card.png` are PNG files, not HTML pages.
+  The `Douglas Jarquin` site header is not present.
 - Home, About, `/notes/`, a note page, `/posts/`, `/tags/`, `/tags/life/`, `/now/`, `/uses/`, and the site 404 page all use `/social-card.png` for `og:image` and `twitter:image`.
 - `twitter:card` is `summary_large_image` on post pages and on those non-post pages.
 - Only post pages have BlogPosting JSON-LD.
