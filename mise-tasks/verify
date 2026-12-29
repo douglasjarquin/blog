@@ -7,6 +7,7 @@ pnpm check:pages
 pnpm check:jsonld
 pnpm astro check
 pnpm build
+node scripts/assert-footer.ts
 pnpm test:drafts
 pnpm test:agent-discovery
 pnpm test:tailwind-source
