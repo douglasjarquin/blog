@@ -92,6 +92,10 @@ export default defineConfig({
 		}),
 	},
 	vite: {
+		build: {
+			// Keep the footer module compatible with a self-only script policy.
+			assetsInlineLimit: (file) => (/(?:^|\/)Footer\.[^/]+\.js$/.test(file) ? false : undefined),
+		},
 		optimizeDeps: {
 			exclude: ["@resvg/resvg-js"],
 		},
