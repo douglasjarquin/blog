@@ -9,6 +9,13 @@ const year = new Date().getFullYear();
 		<nav aria-label="Footer links" class="footer-links">
 			{menuLinks.map((link) => <a href={link.path}>{link.title}</a>)}
 		</nav>
-		<span>&copy; {siteConfig.author} {year} · Davie, FL</span>
+		<span>&copy; {siteConfig.author} <span data-copyright-year>{year}</span> · Davie, FL</span>
 	</div>
 </footer>
+
+<script>
+	const currentYear = String(new Date().getFullYear());
+	for (const stamp of document.querySelectorAll("[data-copyright-year]")) {
+		stamp.textContent = currentYear;
+	}
+</script>
