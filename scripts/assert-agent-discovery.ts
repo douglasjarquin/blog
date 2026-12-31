@@ -42,7 +42,7 @@ if (!existsSync(join(dist, "index.html"))) {
 		}
 	}
 
-	for (const file of walk(dist, ".html")) {
+	for (const file of walkFiles(dist, (name) => name.endsWith(".html"))) {
 		const html = readFileSync(file, "utf8");
 		if (!html.includes("<html")) continue;
 		const tags = links(html);

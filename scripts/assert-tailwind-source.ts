@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { walkFiles } from "./lib/content.ts";
 
@@ -23,7 +23,7 @@ if (cssFiles.length === 0) {
 	fail("dist/_astro has no CSS. Run pnpm build, then pnpm test:tailwind-source.");
 } else {
 	const css = cssFiles.map((file) => readFileSync(file, "utf8")).join("\n");
-	const srcText = walk(join(root, "src"))
+	const srcText = walkFiles(join(root, "src"))
 		.filter((file) => !/\.(?:css\.map|ttf|woff2?|png|jpe?g|webp|gif|ico)$/.test(file))
 		.map((file) => readFileSync(file, "utf8"))
 		.join("\n");
