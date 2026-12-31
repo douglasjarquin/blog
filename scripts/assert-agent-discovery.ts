@@ -1,5 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { walkFiles } from "./lib/content.ts";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -7,17 +8,6 @@ const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
 const failures: string[] = [];
 const fail = (message: string) => failures.push(message);
-
-function walk(dir: string, suffix: string): string[] {
-	if (!existsSync(dir)) return [];
-	const files: string[] = [];
-	for (const entry of readdirSync(dir, { withFileTypes: true })) {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) files.push(...walk(path, suffix));
-		else if (entry.name.endsWith(suffix)) files.push(path);
-	}
-	return files;
-}
 
 function links(html: string): string[] {
 	return [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => match[0]);
@@ -31,7 +21,10 @@ function attr(tag: string, name: string): string | undefined {
 if (!existsSync(join(dist, "index.html"))) {
 	fail("dist/index.html is missing. Run pnpm build, then pnpm test:agent-discovery.");
 } else {
-	const mirrors = [...walk(join(dist, "posts"), ".md"), ...walk(join(dist, "notes"), ".md")];
+	const mirrors = [
+		...walkFiles(join(dist, "posts"), (name) => name.endsWith(".md")),
+		...walkFiles(join(dist, "notes"), (name) => name.endsWith(".md")),
+	];
 	if (mirrors.length === 0) {
 		fail(
 			"No Markdown mirrors in dist/. The production build should emit one .md file per published post and note.",

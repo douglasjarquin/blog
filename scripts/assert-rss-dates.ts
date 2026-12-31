@@ -1,5 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { contentId, extractFrontmatter, walkMarkdownFiles } from "./lib/content.ts";
 
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
@@ -8,22 +9,6 @@ const clock =
 
 const failures: string[] = [];
 const fail = (message: string) => failures.push(message);
-
-function walk(dir: string): string[] {
-	if (!existsSync(dir)) return [];
-	const files: string[] = [];
-	for (const entry of readdirSync(dir, { withFileTypes: true })) {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) files.push(...walk(path));
-		else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdx")) files.push(path);
-	}
-	return files;
-}
-
-function frontmatter(source: string): string {
-	const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-	return match?.[1] ?? "";
-}
 
 function items(xml: string): { title: string; link: string; pubDate: string }[] {
 	return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => {
@@ -59,13 +44,11 @@ if (!postsXml || !notesXml) {
 	}
 
 	const noteItems = items(notesXml);
-	for (const file of walk(join(root, "src/content/note"))) {
-		const matter = frontmatter(readFileSync(file, "utf8"));
+	const noteRoot = join(root, "src/content/note");
+	for (const file of walkMarkdownFiles(noteRoot)) {
+		const matter = extractFrontmatter(readFileSync(file, "utf8"));
 		const raw = matter.match(/^publishDate:\s*"([^"]+)"/m)?.[1];
-		const id = relative(join(root, "src/content/note"), file)
-			.replace(/\.mdx?$/, "")
-			.split(/[\\/]/)
-			.join("/");
+		const id = contentId(noteRoot, file);
 		if (!raw) {
 			fail(`${id} has no publishDate.`);
 			continue;

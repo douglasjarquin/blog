@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { contentId, extractFrontmatter, walkMarkdownFiles } from "./lib/content.ts";
 
 const root = join(import.meta.dirname, "..");
 const postRoot = join(root, "src/content/post");
@@ -7,31 +8,10 @@ const dist = join(root, "dist");
 
 type Post = { id: string; draft: boolean; tags: string[] };
 
-function walk(dir: string): string[] {
-	const files: string[] = [];
-	for (const entry of readdirSync(dir, { withFileTypes: true })) {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) files.push(...walk(path));
-		else if (entry.name.endsWith(".md") || entry.name.endsWith(".mdx")) files.push(path);
-	}
-	return files;
-}
-
-function frontmatter(source: string): string {
-	const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-	return match?.[1] ?? "";
-}
-
 function loadPosts(): Post[] {
-	return walk(postRoot).map((file) => {
-		const matter = frontmatter(readFileSync(file, "utf8"));
-		let id = relative(postRoot, file)
-			.replace(/\.mdx?$/, "")
-			.split(/[\\/]/)
-			.join("/");
-		// Astro's glob loader uses the directory as the id for index.md.
-		if (id.endsWith("/index")) id = id.slice(0, -"/index".length);
-		else if (id === "index") id = "";
+	return walkMarkdownFiles(postRoot).map((file) => {
+		const matter = extractFrontmatter(readFileSync(file, "utf8"));
+		const id = contentId(postRoot, file);
 		const tags = [...matter.matchAll(/^tags:\s*\[(.*)\]\s*$/gm)].flatMap((match) => {
 			const list = match[1];
 			if (!list) return [];

@@ -10,6 +10,7 @@
 		"postbuild": "pagefind --site dist && pnpm run check:catalog",
 		"check:catalog": "node scripts/validate-ai-catalog.ts dist/.well-known/ai-catalog.json",
 		"check:scripts": "node scripts/assert-no-handwritten-js.ts",
+		"check:script-helpers": "node scripts/assert-script-helpers.ts",
 		"check:pages": "node scripts/assert-pages-hidden-files.ts",
 		"check:jsonld": "node scripts/assert-jsonld-escape.ts",
 		"test:catalog": "node scripts/test-catalog-fixture.ts",
