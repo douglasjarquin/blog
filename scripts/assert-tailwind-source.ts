@@ -1,5 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { walkFiles } from "./lib/content.ts";
 
 const root = join(import.meta.dirname, "..");
 const cssDir = join(root, "dist/_astro");
@@ -12,28 +13,17 @@ const canaryFiles = [
 const failures: string[] = [];
 const fail = (message: string) => failures.push(message);
 
-function walk(dir: string): string[] {
-	if (!existsSync(dir)) return [];
-	const files: string[] = [];
-	for (const entry of readdirSync(dir, { withFileTypes: true })) {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) files.push(...walk(path));
-		else files.push(path);
-	}
-	return files;
-}
-
 function tokenIn(text: string, token: string): boolean {
 	const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 	return new RegExp(`(?:^|[^A-Za-z0-9_-])${escaped}(?![A-Za-z0-9_-])`).test(text);
 }
 
-const cssFiles = walk(cssDir).filter((file) => file.endsWith(".css"));
+const cssFiles = walkFiles(cssDir, (name) => name.endsWith(".css"));
 if (cssFiles.length === 0) {
 	fail("dist/_astro has no CSS. Run pnpm build, then pnpm test:tailwind-source.");
 } else {
 	const css = cssFiles.map((file) => readFileSync(file, "utf8")).join("\n");
-	const srcText = walk(join(root, "src"))
+	const srcText = walkFiles(join(root, "src"))
 		.filter((file) => !/\.(?:css\.map|ttf|woff2?|png|jpe?g|webp|gif|ico)$/.test(file))
 		.map((file) => readFileSync(file, "utf8"))
 		.join("\n");

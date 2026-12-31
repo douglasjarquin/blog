@@ -36,6 +36,9 @@ jobs:
       - name: Reject hand-written JavaScript
         run: pnpm check:scripts
 
+      - name: Assert scripts share content helpers
+        run: pnpm check:script-helpers
+
       - name: Pages artifact includes hidden files
         run: pnpm check:pages
 
