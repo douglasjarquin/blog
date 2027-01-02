@@ -2,6 +2,7 @@ import { Resvg } from "@resvg/resvg-js";
 import type { APIContext, InferGetStaticPropsType } from "astro";
 import satori, { type SatoriOptions } from "satori";
 import { html } from "satori-html";
+import sharp from "sharp";
 import RobotoMonoBold from "@/assets/roboto-mono-700.ttf";
 import RobotoMono from "@/assets/roboto-mono-regular.ttf";
 import { getAllPosts } from "@/data/post";
@@ -69,7 +70,8 @@ export async function GET(context: APIContext) {
 		weekday: "long",
 	});
 	const svg = await satori(markup(title, postDate), ogOptions);
-	const pngBuffer = new Resvg(svg).render().asPng();
+	const rawPng = new Resvg(svg).render().asPng();
+	const pngBuffer = await sharp(rawPng).png({ compressionLevel: 9, palette: true }).toBuffer();
 	const png = new Uint8Array(pngBuffer);
 	return new Response(png, {
 		headers: {
