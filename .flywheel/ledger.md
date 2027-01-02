@@ -18,3 +18,4 @@
 | 2026-12-30 | shrink | src/components/blog/TOC.astro + src/components/blog/TOCHeading.astro + src/utils/generateToc.ts | open | | Removed unused table-of-contents components and helper proven unreferenced by knip and repo-wide grep. |
 | 2026-12-31 | shrink | src/components/blog/Masthead.astro | open | | Removed unused Masthead component proven unreferenced by knip and repo-wide grep. |
 | 2027-01-02 | improve | src/pages/og-image/[...slug].png.ts | open | | performance: compress generated Satori OG PNGs with sharp palette compression (223,203 B -> 82,268 B, -63.1%). |
+| 2027-01-02 | shrink | src/utils/domElement.ts | open | | Removed unused DOM helper module proven unreferenced by knip and repo-wide grep. |
